@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Register — Student Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="register">
+
+  <header class="register-header">
+    <div class="header-left">
+      <span class="eyebrow">Est. Records Office</span>
+      <h1>The Register</h1>
+      <p class="tagline">A running ledger of every student on the roll.</p>
+    </div>
+    <div class="header-right">
+      <div class="stat">
+        <span class="stat-num" id="statTotal">0</span>
+        <span class="stat-label">enrolled</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="controls">
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Search by name, roll no. or class…" autocomplete="off">
+    </div>
+    <button class="btn btn-primary" id="openAddBtn">+ New entry</button>
+  </section>
+
+  <section class="ledger-wrap">
+    <table class="ledger">
+      <thead>
+        <tr>
+          <th class="col-roll">Roll No.</th>
+          <th class="col-name">Name</th>
+          <th class="col-class">Class</th>
+          <th class="col-contact">Contact</th>
+          <th class="col-actions">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="ledgerBody">
+        <!-- rows injected here -->
+      </tbody>
+    </table>
+
+    <div class="empty-state" id="emptyState" hidden>
+      <p class="empty-mark">—</p>
+      <p>No entries yet. The register is waiting for its first name.</p>
+      <button class="btn btn-primary" id="emptyAddBtn">Add a student</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- Modal: Add / Edit -->
+<div class="modal-overlay" id="modalOverlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h2 id="modalTitle">New entry</h2>
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    </div>
+
+    <form id="studentForm" class="modal-form">
+      <input type="hidden" id="studentId">
+
+      <div class="field-row">
+        <div class="field">
+          <label for="name">Full name *</label>
+          <input type="text" id="name" required>
+        </div>
+        <div class="field">
+          <label for="rollNo">Roll number *</label>
+          <input type="text" id="rollNo" required>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="className">Class / Section *</label>
+          <input type="text" id="className" placeholder="e.g. Grade 10 - B" required>
+        </div>
+        <div class="field">
+          <label for="dob">Date of birth</label>
+          <input type="date" id="dob">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email">
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="address">Address</label>
+        <textarea id="address" rows="2"></textarea>
+      </div>
+
+      <p class="form-error" id="formError" hidden></p>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="cancelBtn">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="saveBtn">Save entry</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Confirm delete -->
+<div class="modal-overlay" id="confirmOverlay" hidden>
+  <div class="modal modal-small" role="dialog" aria-modal="true">
+    <h2>Remove from register?</h2>
+    <p id="confirmText" class="confirm-text"></p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="confirmCancel">Cancel</button>
+      <button class="btn btn-danger" id="confirmDelete">Remove</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="script.js"></script>
+</body>
+</html>

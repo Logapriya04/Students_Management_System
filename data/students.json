@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "name": "LOGA PRIYA",
+    "rollNo": "20250017",
+    "className": "II Msc CS",
+    "email": "sklogapriya4@gmail.com",
+    "phone": "1234567890",
+    "dob": "2005-06-04",
+    "address": "3/207, North Street,Thatchankurichy",
+    "createdAt": "2026-07-27T06:23:31.629Z"
+  },
+  {
+    "id": 2,
+    "name": "Selvarani",
+    "rollNo": "20250014",
+    "className": "II Msc CS",
+    "email": "selvarani@gmail.com",
+    "phone": "2134567890",
+    "dob": "2004-10-18",
+    "address": "Perambalur,Tamilnadu",
+    "createdAt": "2026-07-27T06:25:01.128Z"
+  },
+  {
+    "id": 3,
+    "name": "surya",
+    "rollNo": "20250019",
+    "className": "II Msc CS",
+    "email": "surya@gmail.com",
+    "phone": "1324567780",
+    "dob": "2005-08-21",
+    "address": "perambalur,Tamilnadu",
+    "createdAt": "2026-07-27T06:27:12.392Z"
+  }
+]
